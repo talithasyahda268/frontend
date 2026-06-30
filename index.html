@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sistem Informasi Potensi Desa Prawoto, Kecamatan Sukolilo, Kabupaten Pati."
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; img-src 'self' data: https: http:; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; connect-src 'self' https: http://localhost:8000 http://127.0.0.1:8000;"
+    />
+    <title>Sistem Informasi Potensi Desa Prawoto</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%232f5d50'/%3E%3Ctext x='50' y='64' text-anchor='middle' font-size='52' font-family='Arial' fill='white'%3EP%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div id="loadingProgress" class="loading-progress">
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+      <div class="progress-text" id="progressText">Memuat layer peta...</div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg site-navbar fixed-top">
+      <div class="container-fluid px-lg-5">
+        <a class="navbar-brand" href="#home">Desa Prawoto</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#infografis">Infografis Kependudukan</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#idm">Skor IDM</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#potensi">Data Potensi Desa</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#peta">Peta Desa</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="admin.html">Admin</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <header id="home" class="hero-section">
+      <img
+        id="heroPhoto"
+        src="assets/home-profil-1.webp"
+        alt="Desa Prawoto"
+        class="hero-photo"
+      />
+      <div class="hero-shade"></div>
+      <div class="container-fluid px-lg-5 hero-content">
+        <p class="eyebrow">Sukolilo, Pati</p>
+        <h1 id="homeTitle">Desa Prawoto</h1>
+        <p id="homeTagline" class="hero-lead">
+          Sistem Informasi Potensi Desa Prawoto
+        </p>
+        <div class="hero-actions">
+          <a href="#infografis" class="btn btn-light btn-lg">Lihat Data</a>
+          <a href="#peta" class="btn btn-outline-light btn-lg">Buka Peta</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-band profile-band" aria-labelledby="profilTitle">
+        <div class="container-fluid px-lg-5">
+          <div class="row g-5 align-items-start">
+            <div class="col-lg-5">
+              <p class="section-kicker">Profil Desa</p>
+              <h2 id="profilTitle">
+                Prawoto dalam konteks wilayah dan sejarah
+              </h2>
+            </div>
+            <div class="col-lg-7">
+              <p id="profileText" class="lead-copy"></p>
+              <div class="profile-media">
+                <img
+                  id="secondaryProfilePhoto"
+                  src="assets/home-profil-2.webp"
+                  alt="Lingkungan Desa Prawoto"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-5 mt-4">
+            <div class="col-lg-4">
+              <div class="text-rule-block">
+                <span>Visi Desa</span>
+                <p id="visionText"></p>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="text-rule-block">
+                <span>Misi Desa</span>
+                <ol id="missionList" class="ordered-copy"></ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="history-block mt-5">
+            <span>Sejarah Desa</span>
+            <div id="historyText" class="history-copy"></div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="infografis"
+        class="section-band data-band"
+        aria-labelledby="infografisTitle"
+      >
+        <div class="container-fluid px-lg-5">
+          <div class="section-heading">
+            <p class="section-kicker">Infografis Kependudukan</p>
+            <h2 id="infografisTitle">Komposisi penduduk Desa Prawoto</h2>
+          </div>
+
+          <div id="populationSummary" class="metric-strip"></div>
+
+          <div class="data-grid mt-5">
+            <section class="data-block wide">
+              <div class="block-header">
+                <h3>Kelompok Umur</h3>
+                <span>Laki-laki dan perempuan</span>
+              </div>
+              <div id="ageChart" class="age-chart"></div>
+            </section>
+
+            <section class="data-block">
+              <div class="block-header">
+                <h3>Berdasarkan Dusun</h3>
+                <span>Jumlah penduduk</span>
+              </div>
+              <div id="dusunTable" class="compact-table"></div>
+            </section>
+
+            <section class="data-block">
+              <div class="block-header">
+                <h3>Pendidikan</h3>
+                <span>Tingkat pendidikan</span>
+              </div>
+              <div id="educationBars" class="rank-list"></div>
+            </section>
+
+            <section class="data-block">
+              <div class="block-header">
+                <h3>Pekerjaan</h3>
+                <span>Kelompok pekerjaan</span>
+              </div>
+              <div id="occupationBars" class="rank-list"></div>
+            </section>
+
+            <section class="data-block">
+              <div class="block-header">
+                <h3>Status Perkawinan</h3>
+                <span>Jumlah penduduk</span>
+              </div>
+              <div id="maritalTable" class="compact-table"></div>
+            </section>
+
+            <section class="data-block">
+              <div class="block-header">
+                <h3>Agama</h3>
+                <span>Jumlah penduduk</span>
+              </div>
+              <div id="religionTable" class="compact-table"></div>
+            </section>
+
+            <section class="data-block wide">
+              <div class="block-header">
+                <h3>Desil Kesejahteraan</h3>
+                <span>Kepala keluarga dan individu</span>
+              </div>
+              <div id="welfareTable" class="table-responsive"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="idm"
+        class="section-band idm-band"
+        aria-labelledby="idmTitle"
+      >
+        <div class="container-fluid px-lg-5">
+          <div class="section-heading">
+            <p class="section-kicker">Skor IDM</p>
+            <h2 id="idmTitle">Indeks Desa Membangun</h2>
+          </div>
+
+          <div class="idm-layout">
+            <div class="idm-main">
+              <p>
+                Indeks Desa Membangun menilai ketahanan sosial, ketahanan
+                ekonomi, dan ketahanan ekologi atau lingkungan sebagai dasar
+                pemetaan status pembangunan desa.
+              </p>
+              <div id="idmGeneral" class="definition-list"></div>
+            </div>
+            <div class="idm-score">
+              <span>Nilai IDM</span>
+              <strong id="idmScore">0,8195</strong>
+              <em id="idmStatus">Mandiri</em>
+            </div>
+          </div>
+
+          <div class="row g-5 mt-4">
+            <div class="col-lg-5">
+              <section class="data-block flat">
+                <div class="block-header">
+                  <h3>Komposisi Indeks</h3>
+                  <span>Nilai dan kontribusi</span>
+                </div>
+                <div id="idmIndices" class="rank-list"></div>
+              </section>
+            </div>
+            <div class="col-lg-7">
+              <section class="data-block flat">
+                <div class="block-header">
+                  <h3>Prioritas Pembangunan</h3>
+                  <span>Permasalahan utama</span>
+                </div>
+                <div id="idmPriorities" class="table-responsive"></div>
+              </section>
+            </div>
+          </div>
+
+          <section class="data-block flat mt-5">
+            <div class="block-header">
+              <h3>Indikator Rekomendasi Perbaikan</h3>
+              <span>Item dengan nilai perbaikan</span>
+            </div>
+            <div id="idmRecommendations" class="table-responsive"></div>
+          </section>
+        </div>
+      </section>
+
+      <section
+        id="potensi"
+        class="section-band potential-band"
+        aria-labelledby="potensiTitle"
+      >
+        <div class="container-fluid px-lg-5">
+          <div class="section-heading">
+            <p class="section-kicker">Data Potensi Desa</p>
+            <h2 id="potensiTitle">Fasilitas umum, UMKM, dan wisata</h2>
+          </div>
+
+          <ul class="nav nav-pills data-tabs" id="potentialTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="facilities-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#facilities-pane"
+                type="button"
+                role="tab"
+              >
+                Fasilitas Umum
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="umkm-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#umkm-pane"
+                type="button"
+                role="tab"
+              >
+                UMKM
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="tourism-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#tourism-pane"
+                type="button"
+                role="tab"
+              >
+                Wisata
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content potential-content">
+            <div
+              class="tab-pane fade show active"
+              id="facilities-pane"
+              role="tabpanel"
+              aria-labelledby="facilities-tab"
+            >
+              <div class="table-toolbar">
+                <label for="facilitiesSearch">Cari fasilitas</label>
+                <input
+                  id="facilitiesSearch"
+                  type="search"
+                  class="form-control"
+                  placeholder="Nama, jenis, lokasi..."
+                />
+              </div>
+              <div id="facilitiesTable" class="table-responsive"></div>
+            </div>
+
+            <div
+              class="tab-pane fade"
+              id="umkm-pane"
+              role="tabpanel"
+              aria-labelledby="umkm-tab"
+            >
+              <div class="table-toolbar">
+                <label for="umkmSearch">Cari UMKM</label>
+                <input
+                  id="umkmSearch"
+                  type="search"
+                  class="form-control"
+                  placeholder="Nama, jenis, pemilik, produk..."
+                />
+              </div>
+              <div id="umkmTable" class="table-responsive"></div>
+            </div>
+
+            <div
+              class="tab-pane fade"
+              id="tourism-pane"
+              role="tabpanel"
+              aria-labelledby="tourism-tab"
+            >
+              <div class="table-toolbar">
+                <label for="tourismSearch">Cari wisata</label>
+                <input
+                  id="tourismSearch"
+                  type="search"
+                  class="form-control"
+                  placeholder="Nama, jenis, lokasi..."
+                />
+              </div>
+              <div id="tourismTable" class="table-responsive"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="peta" class="map-section" aria-labelledby="petaTitle">
+        <div class="container-fluid px-lg-5">
+          <div class="section-heading map-heading">
+            <p class="section-kicker">Peta Desa</p>
+            <h2 id="petaTitle">Peta interaktif potensi dan penggunaan lahan</h2>
+          </div>
+        </div>
+
+        <div class="map-shell">
+          <aside class="sidebar">
+            <h5>Pencarian</h5>
+            <div class="mb-4">
+              <input
+                type="text"
+                class="form-control"
+                id="searchInput"
+                placeholder="Cari lokasi atau nama tempat..."
+              />
+            </div>
+
+            <h5>Layer Peta</h5>
+            <div class="accordion" id="filterAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#wisataFilter"
+                  >
+                    <i class="fas fa-map-marked-alt me-2"></i> Wisata
+                    <span class="layer-status ms-2" id="statusWisata">
+                      <i class="fas fa-spinner fa-spin text-primary"></i>
+                    </span>
+                  </button>
+                </h2>
+                <div
+                  id="wisataFilter"
+                  class="accordion-collapse collapse show"
+                  data-bs-parent="#filterAccordion"
+                >
+                  <div class="accordion-body">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="wisataAlam"
+                      />
+                      <label class="form-check-label" for="wisataAlam"
+                        >Wisata Alam</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="wisataReligi"
+                      />
+                      <label class="form-check-label" for="wisataReligi"
+                        >Wisata Religi</label
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#fasilitasFilter"
+                  >
+                    <i class="fas fa-building me-2"></i> Fasilitas Umum
+                    <span class="layer-status ms-2" id="statusFasilitas">
+                      <i class="fas fa-spinner fa-spin text-primary"></i>
+                    </span>
+                  </button>
+                </h2>
+                <div
+                  id="fasilitasFilter"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#filterAccordion"
+                >
+                  <div class="accordion-body">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="fasPendidikan"
+                      />
+                      <label class="form-check-label" for="fasPendidikan"
+                        >Pendidikan</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="fasKesehatan"
+                      />
+                      <label class="form-check-label" for="fasKesehatan"
+                        >Kesehatan</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="fasPemerintahan"
+                      />
+                      <label class="form-check-label" for="fasPemerintahan"
+                        >Pemerintahan</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="fasSosial"
+                      />
+                      <label class="form-check-label" for="fasSosial"
+                        >Sosial Umum</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="fasKeagamaan"
+                      />
+                      <label class="form-check-label" for="fasKeagamaan"
+                        >Keagamaan</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="fasOlahraga"
+                      />
+                      <label class="form-check-label" for="fasOlahraga"
+                        >Olahraga</label
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#umkmFilter"
+                  >
+                    <i class="fas fa-store me-2"></i> UMKM
+                    <span class="layer-status ms-2" id="statusUMKM">
+                      <i class="fas fa-spinner fa-spin text-primary"></i>
+                    </span>
+                  </button>
+                </h2>
+                <div
+                  id="umkmFilter"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#filterAccordion"
+                >
+                  <div class="accordion-body">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmKuliner"
+                      />
+                      <label class="form-check-label" for="umkmKuliner"
+                        >Kuliner</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmFashion"
+                      />
+                      <label class="form-check-label" for="umkmFashion"
+                        >Fashion</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmKosmetik"
+                      />
+                      <label class="form-check-label" for="umkmKosmetik"
+                        >Kosmetik</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmKelontong"
+                      />
+                      <label class="form-check-label" for="umkmKelontong"
+                        >Kelontong</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmSalon"
+                      />
+                      <label class="form-check-label" for="umkmSalon"
+                        >Salon</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmFotokopi"
+                      />
+                      <label class="form-check-label" for="umkmFotokopi"
+                        >Fotokopi</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmCarwash"
+                      />
+                      <label class="form-check-label" for="umkmCarwash"
+                        >Carwash</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmBengkel"
+                      />
+                      <label class="form-check-label" for="umkmBengkel"
+                        >Bengkel</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmIsiUlang"
+                      />
+                      <label class="form-check-label" for="umkmIsiUlang"
+                        >Isi Ulang</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmPenjahit"
+                      />
+                      <label class="form-check-label" for="umkmPenjahit"
+                        >Penjahit</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmPertanian"
+                      />
+                      <label class="form-check-label" for="umkmPertanian"
+                        >Pertanian</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmTernakAyam"
+                      />
+                      <label class="form-check-label" for="umkmTernakAyam"
+                        >Ternak Ayam</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmTernakSapi"
+                      />
+                      <label class="form-check-label" for="umkmTernakSapi"
+                        >Ternak Sapi</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmPaketData"
+                      />
+                      <label class="form-check-label" for="umkmPaketData"
+                        >Paket Data</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmTokoBangunan"
+                      />
+                      <label class="form-check-label" for="umkmTokoBangunan"
+                        >Toko Bangunan</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmElektronik"
+                      />
+                      <label class="form-check-label" for="umkmElektronik"
+                        >Elektronik</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="umkmATK"
+                      />
+                      <label class="form-check-label" for="umkmATK">ATK</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#lahanFilter"
+                  >
+                    <i class="fas fa-layer-group me-2"></i> Penggunaan Lahan
+                    <span class="layer-status ms-2" id="statusLahan">
+                      <i class="fas fa-spinner fa-spin text-primary"></i>
+                    </span>
+                  </button>
+                </h2>
+                <div id="lahanFilter" class="accordion-collapse collapse">
+                  <div class="accordion-body">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="showLahan"
+                      />
+                      <label class="form-check-label" for="showLahan"
+                        >Lahan</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="showJalan"
+                      />
+                      <label class="form-check-label" for="showJalan"
+                        >Jalan</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="showSungai"
+                      />
+                      <label class="form-check-label" for="showSungai"
+                        >Sungai</label
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#kependudukanFilter"
+                  >
+                    <i class="fas fa-users me-2"></i> Kependudukan
+                    <span class="layer-status ms-2" id="statusKependudukan">
+                      <i class="fas fa-spinner fa-spin text-primary"></i>
+                    </span>
+                  </button>
+                </h2>
+                <div
+                  id="kependudukanFilter"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#filterAccordion"
+                >
+                  <div class="accordion-body">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="showKependudukan"
+                        checked
+                      />
+                      <label class="form-check-label" for="showKependudukan"
+                        >Tampilkan Batas RT</label
+                      >
+                    </div>
+
+                    <hr class="my-2" />
+                    <h6 class="mb-2">Visualisasi Data</h6>
+
+                    <div class="mb-2">
+                      <input
+                        type="radio"
+                        name="vizMode"
+                        value="basic"
+                        id="vizBasic"
+                        checked
+                      />
+                      <label for="vizBasic">Dasar</label>
+                    </div>
+
+                    <div class="mb-2">
+                      <input
+                        type="radio"
+                        name="vizMode"
+                        value="umur"
+                        id="vizUmur"
+                      />
+                      <label for="vizUmur">Umur</label>
+                      <div id="umurOptions" class="nested-options">
+                        <input
+                          type="radio"
+                          name="umurAttr"
+                          value="anak_anak"
+                          checked
+                        />
+                        Anak-anak (&lt;15)<br />
+                        <input type="radio" name="umurAttr" value="produktif" />
+                        Produktif (15-64)<br />
+                        <input type="radio" name="umurAttr" value="lansia" />
+                        Lansia (&gt;64)
+                      </div>
+                    </div>
+
+                    <div class="mb-2">
+                      <input
+                        type="radio"
+                        name="vizMode"
+                        value="pendidikan"
+                        id="vizPendidikan"
+                      />
+                      <label for="vizPendidikan">Pendidikan</label>
+                      <div id="pendidikanOptions" class="nested-options">
+                        <input
+                          type="radio"
+                          name="pendidikanAttr"
+                          value="tidak_sekolah"
+                          checked
+                        />
+                        Tidak/Belum Sekolah<br />
+                        <input
+                          type="radio"
+                          name="pendidikanAttr"
+                          value="tidak_tamat_sd"
+                        />
+                        Tidak Tamat SD<br />
+                        <input
+                          type="radio"
+                          name="pendidikanAttr"
+                          value="tamat_sd"
+                        />
+                        Tamat SD<br />
+                        <input
+                          type="radio"
+                          name="pendidikanAttr"
+                          value="sltp"
+                        />
+                        SLTP<br />
+                        <input
+                          type="radio"
+                          name="pendidikanAttr"
+                          value="slta"
+                        />
+                        SLTA<br />
+                        <input
+                          type="radio"
+                          name="pendidikanAttr"
+                          value="diploma_s1"
+                        />
+                        Diploma/S1
+                      </div>
+                    </div>
+
+                    <div class="mb-2">
+                      <input
+                        type="radio"
+                        name="vizMode"
+                        value="pekerjaan"
+                        id="vizPekerjaan"
+                      />
+                      <label for="vizPekerjaan">Pekerjaan</label>
+                      <div id="pekerjaanOptions" class="nested-options">
+                        <input
+                          type="radio"
+                          name="pekerjaanAttr"
+                          value="belum_bekerja"
+                          checked
+                        />
+                        Belum/Tidak Bekerja<br />
+                        <input
+                          type="radio"
+                          name="pekerjaanAttr"
+                          value="pelajar"
+                        />
+                        Pelajar/Mahasiswa<br />
+                        <input
+                          type="radio"
+                          name="pekerjaanAttr"
+                          value="mengurus_rt"
+                        />
+                        Mengurus RT<br />
+                        <input
+                          type="radio"
+                          name="pekerjaanAttr"
+                          value="wiraswasta"
+                        />
+                        Wiraswasta<br />
+                        <input
+                          type="radio"
+                          name="pekerjaanAttr"
+                          value="petani"
+                        />
+                        Petani/Pekebun<br />
+                        <input
+                          type="radio"
+                          name="pekerjaanAttr"
+                          value="lainnya"
+                        />
+                        Lainnya
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-primary mt-3" id="routingBtn">
+              <i class="fas fa-route me-2"></i> Aktifkan Navigasi
+            </button>
+          </aside>
+
+          <div class="map-canvas">
+            <div class="map-intro" id="mapIntro">
+              <div>
+                <span>Peta interaktif</span>
+                <strong>Layer peta dimuat saat bagian ini dibuka</strong>
+              </div>
+              <button class="btn btn-primary" id="loadMapBtn" type="button">
+                Buka Peta
+              </button>
+            </div>
+            <div id="map"></div>
+            <div id="loading" class="map-loading">
+              <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/content.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/map-loader.js"></script>
+  </body>
+</html>
